@@ -1,0 +1,25 @@
+# --- Large media (>50MB; excluded to keep the repo within practical git limits) ---
+/The Give Hub Presentation.zip
+/GiveHub_tranche1.mp4
+/The_Give_Hub_Demo_Redux.mp4
+/img/givehub-revolution.mp4
+/img/givehub_intro.mp4
+
+# --- Dependencies (regenerate with `npm install`) ---
+node_modules/
+
+# --- Secrets (never commit) ---
+.env
+*/.env
+**/.env
+!.env.example
+!**/.env.example
+
+# --- Runtime / temp artifacts ---
+email/tmp/
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+*.swp
+*~

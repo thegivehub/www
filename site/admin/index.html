@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Management</title>
+    <link rel="icon" type="image/svg+xml" href="/site/img/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simplemde/1.11.2/simplemde.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplemde/1.11.2/simplemde.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 style="margin-top:0;" class="title">
+                    <img src="blog-logo.svg" height="32"> 
+                    Blog Management
+                </h1>
+                <div class="filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input id="search" type="text" placeholder="Search posts..." onkeyup="searchPosts(this.value)">
+                    </div>
+                    <div class="post-actions">
+                        <button class="btn btn-outline">
+                            <i class="fas fa-filter"></i>
+                            Filter
+                        </button>
+                        <details class="btn btn-outline btn-sort" class="btn btn-outline">
+                            <summary>
+                                Sort
+                            </summary>
+                            <div class="sort-select">
+                                <form onsubmit="app.changeSort(); return false;" onchange="app.changeSort();return false;">
+                                    <select size="6" id="sort-by">
+                                        <option value="created_at">Date Created</option>
+                                        <option value="modified_at">Date Modified</option>
+                                        <option value="published_at" selected>Date Published</option>
+                                        <option value="category_id">Category</option>
+                                        <option value="title">Title</option>
+                                        <option value="author">Author</option>
+                                    </select>
+                                    <div class="sort-dir-wrap">
+                                        <span>
+                                            <input type="radio" name="sort-dir" id="sort-dir-asc" value="1"> 
+                                            <label for="sort-dir-asc">ASC</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" name="sort-dir" id="sort-dir-desc" checked value="-1"> 
+                                            <label for="sort-dir-desc">DESC</label>
+                                        </span>
+                                    </div>
+                                </form>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="app.openEditor()">
+                    <i class="fas fa-plus"></i>
+                    New Post
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="content-grid">
+            <aside class="sidebar">
+                <nav>
+                    <a href="#all" onclick="app.show('all')" class="nav-link active">
+                        <i class="fas fa-file-alt"></i>
+                        All Posts
+                    </a>
+                    <a href="#drafts" onclick="app.show('drafts')" class="nav-link">
+                        <i class="fas fa-pencil-alt"></i>
+                        Drafts
+                    </a>
+                    <a href="#published" onclick="app.show('published')" class="nav-link">
+                        <i class="fas fa-check-circle"></i>
+                        Published
+                    </a>
+                    <a href="#" style="justify-content:space-between;" onclick="app.show('categories')" class="nav-link">
+                        <span>
+                            <i class="fas fa-folder"></i>
+                            Categories
+                        </span>
+                        <button class="btn btn-sm btn-outline" onclick="app.openCategoryEditor()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </a>
+                    <div id="categories-container"></div>
+                    <a href="#" onclick="show('tags')" class="nav-link">
+                        <i class="fas fa-tags"></i>
+                        Tags
+                    </a>
+                    <div id="tags-container"></div>
+                </nav>
+            </aside>
+
+            <section class="posts-section">
+                <div id="posts-list">
+                    <!-- Posts will be dynamically inserted here -->
+                </div>
+            </section>
+        </div>
+    </main>
+        </section>
+    </div>
+</main>
+
+<!-- Add Editor Modal -->
+<div id="editor-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="editor-title">
+                <i class="fas fa-edit"></i>
+                <span>New Post</span>
+            </h2>
+            <button class="close-btn" onclick="app.closeEditor()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <form id="post-form" onsubmit="app.savePost(event)">
+            <div class="form-group">
+                <label for="post-title">Title</label>
+                <input type="text" id="post-title" name="title" oninput="app.upslug(this.value)" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="post-subtitle">Subtitle</label>
+                <input type="text" id="post-subtitle" name="subtitle">
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="post-slug">Slug</label>
+                    <input type="text" id="post-slug" name="slug">
+                </div>
+                <div class="form-group">
+                    <label for="post-post_image">Image URL</label>
+                    <input type="text" id="post-post_image" name="post_image">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="post-slug">Published</label>
+                    <input type="datetime-local" id="post-published_at" name="published_at">
+                </div>
+                <div class="form-group">
+                    <label for="post-post_image">Created</label>
+                    <input type="datetime-local" id="post-created_at" name="created_at">
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="post-category_id">Category</label>
+                    <select id="post-category_id" name="category_id" required>
+                        <option value="">Select Category</option>
+                        <option value="1">Community Development</option>
+                        <option value="2">Water &amp; Sanitation</option>
+                        <option value="3">Education &amp; Skills</option>
+                        <option value="4">Health &amp; Wellbeing</option>
+                        <option value="5">Climate &amp; Environment</option>
+                        <option value="6">Economic Empowerment</option>
+                        <option value="7">Infrastructure</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-status">Status</label>
+                    <select id="post-status" name="status" required>
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="post-markdown">Markdown</label>
+                <textarea id="post-markdown" name="markdown" required></textarea>
+                <div class="editor-tips">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="app.toggleEditorHelp()">
+                        <i class="fas fa-question-circle"></i>
+                        Markdown Help
+                    </button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="post-content">Content</label>
+                <textarea id="post-content" name="content" required></textarea>
+            </div>
+
+
+            <div class="form-group">
+                <label for="post-image">Featured Image</label>
+                <div class="image-upload">
+                    <input type="file" id="post-image" name="image" accept="image/*" onchange="app.previewImage(event)">
+                    <div id="image-preview" class="image-preview">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Click to upload image</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-outline" onclick="app.previewPost()">
+                    <i class="fas fa-eye"></i>
+                    Preview
+                </button>
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-outline" onclick="app.closeEditor()">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Post
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="preview-modal" class="modal">
+    <div class="modal-content preview-content">
+        <div class="modal-header">
+            <h2>
+                <i class="fas fa-eye"></i>
+                Post Preview
+            </h2>
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="app.closePreview()">
+                    <i class="fas fa-times"></i>
+                    Close Preview
+                </button>
+            </div>
+        </div>
+        <div class="preview-body">
+            <div id="preview-area" class="blog-post"></div>
+        </div>
+    </div>
+</div>
+<div id="markdown-help-modal" class="modal">
+    <div class="modal-content markdown-help">
+        <div class="modal-header">
+            <h2>
+                <i class="fas fa-book"></i>
+                Markdown Guide
+            </h2>
+            <button class="close-btn" onclick="app.closeMarkdownHelp()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="markdown-guide">
+            <div class="guide-section">
+                <h3>Basic Syntax</h3>
+                <table class="guide-table">
+                    <tr>
+                        <td><code># Header 1</code></td>
+                        <td>Large Header</td>
+                    </tr>
+                    <tr>
+                        <td><code>## Header 2</code></td>
+                        <td>Medium Header</td>
+                    </tr>
+                    <tr>
+                        <td><code>**bold**</code></td>
+                        <td><strong>bold text</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>*italic*</code></td>
+                        <td><em>italic text</em></td>
+                    </tr>
+                    <tr>
+                        <td><code>[Link](url)</code></td>
+                        <td>Hyperlink</td>
+                    </tr>
+                    <tr>
+                        <td><code>![Alt](image-url)</code></td>
+                        <td>Image</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="guide-section">
+                <h3>Lists</h3>
+                <table class="guide-table">
+                    <tr>
+                        <td><code>- Item</code></td>
+                        <td>Unordered list item</td>
+                    </tr>
+                    <tr>
+                        <td><code>1. Item</code></td>
+                        <td>Ordered list item</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="guide-section">
+                <h3>Other Elements</h3>
+                <table class="guide-table">
+                    <tr>
+                        <td><code>> Quote</code></td>
+                        <td>Blockquote</td>
+                    </tr>
+                    <tr>
+                        <td><code>`code`</code></td>
+                        <td>Inline code</td>
+                    </tr>
+                    <tr>
+                        <td><code>---</code></td>
+                        <td>Horizontal line</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

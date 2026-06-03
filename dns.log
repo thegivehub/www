@@ -1,0 +1,2 @@
+INSERT INTO dns (zone, ttl, type, host, mx_priority, data) VALUES ('thegivehub.com', 3600, 'A', 'developer', NULL, '198.46.172.170');
+UPDATE dns set serial=serial+1 where type='soa' and zone='thegivehub.com';

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>The Give Hub - Blockchain Charity Simplified</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="keywords" name="crowdfund,gofundme,charity,social causes,stellar,blockchain">
+        <meta content="description" name="The Give Hub is a blockchain backed crowdfunding platform designed to make running campaigns and donating simple and easy to use.">
+
+        <!-- Favicon -->
+        <link href="/img/favicon.svg" type="image/svg+xml" rel="icon">
+
+        <!-- Google Font -->
+        <link href="/css/quicksand.css" rel="stylesheet">
+        
+        <!-- CSS Libraries -->
+        <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/css/fontawesome.min.css" rel="stylesheet">
+        <link href="/lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="/lib/animate/animate.min.css" rel="stylesheet">
+        <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: #ddd; text-decoration: none; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        background-color: #232629;
+        color: #7a7c7d;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #7a7c7d;  padding-left: 4px; }
+    div.sourceCode
+      { color: #cfcfc2; background-color: #232629; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #cfcfc2; } /* Normal */
+    code span.al { color: #95da4c; background-color: #4d1f24; font-weight: bold; } /* Alert */
+    code span.an { color: #3f8058; } /* Annotation */
+    code span.at { color: #2980b9; } /* Attribute */
+    code span.bn { color: #f67400; } /* BaseN */
+    code span.bu { color: #7f8c8d; } /* BuiltIn */
+    code span.cf { color: #fdbc4b; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #3daee9; } /* Char */
+    code span.cn { color: #27aeae; font-weight: bold; } /* Constant */
+    code span.co { color: #7a7c7d; } /* Comment */
+    code span.cv { color: #7f8c8d; } /* CommentVar */
+    code span.do { color: #a43340; } /* Documentation */
+    code span.dt { color: #2980b9; } /* DataType */
+    code span.dv { color: #f67400; } /* DecVal */
+    code span.er { color: #da4453; text-decoration: underline; } /* Error */
+    code span.ex { color: #0099ff; font-weight: bold; } /* Extension */
+    code span.fl { color: #f67400; } /* Float */
+    code span.fu { color: #8e44ad; } /* Function */
+    code span.im { color: #27ae60; } /* Import */
+    code span.in { color: #c45b00; } /* Information */
+    code span.kw { color: #cfcfc2; font-weight: bold; } /* Keyword */
+    code span.op { color: #cfcfc2; } /* Operator */
+    code span.ot { color: #27ae60; } /* Other */
+    code span.pp { color: #27ae60; } /* Preprocessor */
+    code span.re { color: #2980b9; background-color: #153042; } /* RegionMarker */
+    code span.sc { color: #3daee9; } /* SpecialChar */
+    code span.ss { color: #da4453; } /* SpecialString */
+    code span.st { color: #f44f4f; } /* String */
+    code span.va { color: #27aeae; } /* Variable */
+    code span.vs { color: #da4453; } /* VerbatimString */
+    code span.wa { color: #da4453; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+
+        <!-- Template Stylesheet -->
+        <link href="/css/style.css" rel="stylesheet">
+
+    </head>
+
+    <body>
+
+        <!-- Top Bar Start -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="top-bar-left">
+                            <div class="text">
+                                <i class="fa fa-phone-alt"></i>
+                                <p>(415) 300-0180</p>
+                            </div>
+                            <div class="text">
+                                <i class="fa fa-envelope"></i>
+                                <p>info@thegivehub.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="top-bar-right">
+                            <div class="social">
+                                <a href="https://x.com/thegivehub97501"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.facebook.com/people/The-Give-Hub/61568306136450/"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://linkedin.com/company/thegivehub"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                            <div class="lang">
+                                <a onclick="app.switchLang('es'); return false;" href="/es/"><img class="lang-icon" src="/site/img/hola.svg"></a>
+                            </div>
+ 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="index.html" class="navbar-brand">The Give Hub</a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="/en/index.html" class="nav-item nav-link">Home</a>
+                        <div class="nav-item dropdown">
+                            <a href="/en/about.html" class="nav-link dropdown-toggle" data-toggle="dropdown">About</a>
+                            <div class="dropdown-menu">
+                                <a href="/en/service.html" class="dropdown-item">What We Do</a>
+                                <a href="/en/team.html" class="dropdown-item">Meet The Team</a>
+                                <a href="/en/event.html" class="dropdown-item">Events</a>
+                            </div>
+                        </div>
+                        <a href="/en/blog.php" class="nav-item nav-link">Blog</a>
+                        <a href="/en/causes.html" class="nav-item nav-link">Causes</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Participate</a>
+                            <div class="dropdown-menu">
+                                <a href="/en/donate.html" class="dropdown-item">Donate Now</a>
+                                <a href="/en/volunteer.html" class="dropdown-item">Become A Volunteer</a>
+                                <a href="/en/campaign.html" class="dropdown-item">Start a Campaign</a>
+                                <a href="/en/register-cause.html" class="dropdown-item">Register Cause</a>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu">
+                                <a href="/en/user-docs.html" class="dropdown-item">User Documentation</a>
+                                <a href="/en/api.html" class="dropdown-item">API Documentation</a>
+                                <a href="/sdk/" class="dropdown-item">SDK's</a>
+                                <a href="/en/faqs.html" class="dropdown-item">FAQ's</a>
+                                <a href="/en/architecture.html" class="dropdown-item">Platform Architecture</a>
+                                <a href="/en/pitchdeck.html" class="dropdown-item">Funding Pitch Deck</a>
+                            </div>
+                        </div>
+                         <a href="/en/contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+
+       <!-- Page Header Start -->
+        <div class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2>Blog</h2>
+                    </div>
+                    <div class="col-12">
+                        <a href="">Home</a>
+                        <a href="">Blog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header End -->
+        <!-- Blog Start -->
+        <div class="blog" data-parallax="scroll" data-image-src="/img/african-kids.jpg">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Our Blog</h2>
+                    <h3 style="padding-bottom:0.5em;color:#eee">Latest news & articles directly from our blog</h3>
+                </div>
+                <div class="row">
+<?php
+$tpl = <<<EOL
+    <div class="col-lg-4">
+        <div class="blog-item">
+            <div class="blog-head">
+                <h4><a href="%%url%%">“%%title%%”</a></h3>
+                <h4 style="font-size:16px;font-weight:400;"><a style="color:#eee;" href="%%url%%">%%subtitle%%</a></h4>
+            </div>
+            <div class="blog-img">
+                <a href="%%url%%"><img src="%%post_image%%" alt="Image"></a>
+            </div>
+            <div class="blog-meta" style="white-space: nowrap;">
+                <p><i class="fa fa-user"></i><a href="">Chris Robison</a></p>
+                <p><i class="fa fa-clock"></i>%%readtime%%</p>
+                <p><i class="fa fa-comments"></i><a href="%%url%%#comments">%%comments%%</a></p>
+            </div>
+            <div class="blog-text">
+                <a href="%%url%%">
+                    %%excerpt%%
+                </a>
+                <div class="blog-readmore"></div>
+            </div>
+            <div class="blog-foot"><a href="%%url%%">Read more...</a></div>
+        </div>
+    </div>
+EOL;
+$in = $_REQUEST;
+$page =  (isset($in['page'])) ? $in['page'] : 0;
+$xtra = " LIMIT " . ($page * 6) . ", 6";
+
+$envtxt = preg_split("/\n/", file_get_contents("../../.env"));
+$env = [];
+foreach ($envtxt as $line) {
+    $parts = preg_split("/=/", $line, 2);
+    if (count($parts)>1) {
+      $env[$parts[0]] = $parts[1];
+    }
+}
+$link = new mysqli($env['dbhost'], $env['dbuser'], $env['dbpass'], $env['dbname']);
+$result = $link->query("SELECT COUNT(*) AS posts FROM posts WHERE language='en'");
+$postCount = $result->fetch_object();
+
+$result = $link->query("SELECT * FROM posts WHERE language='en' ORDER BY ID DESC $xtra");
+while ($obj = $result->fetch_object()) {
+    //$obj->content = preg_replace("/^.+?<\/h1>/s", "", $obj->content);
+    //$c = preg_split("/\n/", $obj->content);
+    //array_shift($c);
+    //$obj->content = join("\n", $c);
+    $words = preg_split("/\s+/", $obj->markdown);
+    $obj->readtime = ceil(count($words) / 200) . " min.";
+    $obj->comments = rand(0,5);
+    $out = preg_replace_callback("/\%\%(.+?)\%\%/", function($m) {
+        global $obj;
+        if (isset($obj->{$m[1]})) {
+            return $obj->{$m[1]};
+        } else {
+            return "";
+        }
+    }, $tpl);
+    print $out;
+}
+?>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <ul class="pagination justify-content-center">
+<?php
+
+$perpage = 6;
+$prevDisabled = "";
+$nextDisabled = "";
+$prevpage = $page - 1;
+$nextpage = $page + 1;
+if ($page == 0) {
+    $prevDisabled = " disabled";
+    $prevpage = 0;
+} 
+if ($page > (floor($postCount->posts / $perpage)-1))  {
+    $nextDisabled = " disabled";
+    $nextpage = 0;
+}
+$lastpage = (floor($postCount->posts / $perpage));
+
+print <<<EOT
+<li class="page-item{$prevDisabled}"><a class="page-link" href="blog.php?page=0">&lt;&lt;</a></li>
+<li class="page-item{$prevDisabled}"><a class="page-link" href="blog.php?page={$prevpage}">&lt;</a></li>
+EOT;
+
+for ($i=0; $i<ceil($postCount->posts / $perpage); $i++) {
+    $active = ($page == $i) ? ' active' : ''; 
+    print '<li class="page-item' . $active . '"><a class="page-link" href="blog.php?page='.$i.'">'.($i + 1).'</a></li>';
+}
+print <<<EOT
+<li class="page-item{$nextDisabled}"><a class="page-link" href="blog.php?page={$nextpage}">&gt;</a></li>
+<li class="page-item{$nextDisabled}"><a class="page-link" href="blog.php?page={$lastpage}">&gt;&gt;</a></li>
+EOT;
+?>
+                       </ul> 
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Blog End -->
+        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-contact">
+                            <h2>Our Head Office</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>621 Holloway Ave, <br>San Francisco CA, USA</p>
+                            <p><i class="fa fa-phone-alt"></i>(415) 300-0180</p>
+                            <p><i class="fa fa-envelope"></i>info@thegivehub.com</p>
+                            <div class="footer-social">
+                                <a class="btn btn-custom" href="https://twitter.com/thegivehub"><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-custom" href="https://www.facebook.com/people/The-Give-Hub/61568306136450/"><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-custom" href="https://youtube.com/@thegivehub"><i class="fab fa-youtube"></i></a>
+                                <a class="btn btn-custom" href="https://www.instagram.com/the_givehub/"><i class="fab fa-instagram"></i></a>
+                                <a class="btn btn-custom" href="https://linkedin.com/company/thegivehub"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Popular Links</h2>
+                            <a href="about.html">About Us</a>
+                            <a href="contact.html">Contact Us</a>
+                            <a href="causes.html">Popular Causes</a>
+                            <a href="event.html">Upcoming Events</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Useful Links</h2>
+                            <a href="legal/tos.html">Terms of use</a>
+                            <a href="legal/privacy.html">Privacy policy</a>
+                            <a href="legal/cookies.html">Cookies</a>
+                            <a href="help.html">Help</a>
+                            <a href="faq.html">FAQs</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-newsletter">
+                            <h2>Newsletter</h2>
+                            <form>
+                                <input class="form-control" placeholder="Email goes here">
+                                <button class="btn btn-custom">Submit</button>
+                                <label>Don't worry, we don't spam!</label>
+                            </form>
+                        </div>
+                        <div>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                   </div>
+                    <div class="col-md-6">
+                        <p>&copy; <a href="#">The Give Hub</a>, All Right Reserved.</p>
+                    </div>
+                    <div class="col-md-6">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to top button -->
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+        
+        <!-- Pre Loader -->
+        <div id="loader" class="show">
+            <div class="loader"></div>
+        </div>
+
+        <!-- JavaScript Libraries -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+        <script src="/lib/easing/easing.min.js"></script>
+        <script src="/lib/owlcarousel/owl.carousel.min.js"></script>
+        <script src="/lib/waypoints/waypoints.min.js"></script>
+        <script src="/lib/counterup/counterup.min.js"></script>
+        <script src="/lib/parallax/parallax.min.js"></script>
+        
+        <!-- Contact Javascript File -->
+        <script src="/mail/jqBootstrapValidation.min.js"></script>
+        <script src="/mail/contact.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="/js/main.js"></script>
+    </body>
+</html>

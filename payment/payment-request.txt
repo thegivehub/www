@@ -1,0 +1,6 @@
+curl https://connect.squareupsandbox.com/v2/online-checkout/payment-links \
+  -X POST \
+  -H 'Square-Version: 2023-08-16' \
+  -H 'Authorization: Bearer EAAAED7CKByFBqyR1MXInO4l-iPbZc0H9bfgX-xpRgs9WQzRbWAKA_OJywV-XwIM' \
+  -H 'Content-Type: application/json' \
+  -d @payment-request.json

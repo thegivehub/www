@@ -1,0 +1,227 @@
+<div class="container">
+    <div class="row align-items-center" style="justify-content: center;">
+        <div class="col-lg-7">
+            <div class="my-content"><h1 id="the-give-hub-technical-architecture">The Give Hub Technical
+Architecture</h1>
+<h2 id="system-overview">1. System Overview</h2>
+<p>The Give Hub is built on a microservices architecture leveraging
+Node.js, MongoDB, and Stellar/Soroban technologies to create a secure,
+scalable crowdfunding platform.</p>
+<h2 id="core-components">2. Core Components</h2>
+<h3 id="frontend-layer">2.1 Frontend Layer</h3>
+<ul>
+<li><strong>Web Application</strong>
+<ul>
+<li>React.js for user interface</li>
+<li>TailwindCSS for styling</li>
+<li>Web3.js for blockchain interactions</li>
+<li>Responsive design for mobile/desktop</li>
+<li>Progressive Web App (PWA) capabilities</li>
+</ul></li>
+</ul>
+<h3 id="backend-services">2.2 Backend Services</h3>
+<ul>
+<li><strong>Campaign Service</strong>
+<ul>
+<li>Node.js/Express backend</li>
+<li>MongoDB for campaign data storage</li>
+<li>Features:
+<ul>
+<li>Campaign creation/management</li>
+<li>User authentication</li>
+<li>File storage (AWS S3)</li>
+<li>Campaign analytics</li>
+</ul></li>
+</ul></li>
+<li><strong>Blockchain Service</strong>
+<ul>
+<li>Stellar SDK integration</li>
+<li>Soroban contract management</li>
+<li>Features:
+<ul>
+<li>Smart contract deployment</li>
+<li>Transaction management</li>
+<li>Fund distribution</li>
+<li>Milestone verification</li>
+</ul></li>
+</ul></li>
+<li><strong>Impact Tracking Service</strong>
+<ul>
+<li>MongoDB for metric storage</li>
+<li>Data aggregation pipeline</li>
+<li>Real-time analytics</li>
+<li>Milestone documentation storage</li>
+</ul></li>
+</ul>
+<h3 id="blockchain-layer">2.3 Blockchain Layer</h3>
+<ul>
+<li><strong>Stellar Network Integration</strong>
+<ul>
+<li>Asset management</li>
+<li>Cross-border payments</li>
+<li>Transaction monitoring</li>
+<li>Network status monitoring</li>
+</ul></li>
+<li><strong>Soroban Smart Contracts</strong>
+<ul>
+<li>Campaign fund management</li>
+<li>Milestone verification</li>
+<li>Automated distributions</li>
+<li>Impact metric storage</li>
+</ul></li>
+</ul>
+<h2 id="data-architecture">3. Data Architecture</h2>
+<h3 id="mongodb-collections">3.1 MongoDB Collections</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Campaigns</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">_id</span><span class="op">:</span> ObjectId<span class="op">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">description</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">target_amount</span><span class="op">:</span> <span class="bu">Number</span><span class="op">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">current_amount</span><span class="op">:</span> <span class="bu">Number</span><span class="op">,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">creator_id</span><span class="op">:</span> ObjectId<span class="op">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">stellar_account</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">milestones</span><span class="op">:</span> [{</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">description</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">amount</span><span class="op">:</span> <span class="bu">Number</span><span class="op">,</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">status</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">verification_docs</span><span class="op">:</span> [<span class="bu">String</span>]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  }]<span class="op">,</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">impact_metrics</span><span class="op">:</span> [{</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">metric_name</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">before_value</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">target_value</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">current_value</span><span class="op">:</span> <span class="bu">String</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  }]<span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">status</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="dt">created_at</span><span class="op">:</span> <span class="bu">Date</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">// Users</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">_id</span><span class="op">:</span> ObjectId<span class="op">,</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">email</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="dt">role</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="dt">stellar_wallet</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="dt">kyc_status</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="dt">created_campaigns</span><span class="op">:</span> [ObjectId]<span class="op">,</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="dt">supported_campaigns</span><span class="op">:</span> [ObjectId]</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co">// Transactions</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="dt">_id</span><span class="op">:</span> ObjectId<span class="op">,</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="dt">campaign_id</span><span class="op">:</span> ObjectId<span class="op">,</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="dt">stellar_tx_id</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="dt">amount</span><span class="op">:</span> <span class="bu">Number</span><span class="op">,</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">type</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="dt">status</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="dt">timestamp</span><span class="op">:</span> <span class="bu">Date</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="smart-contract-state">3.2 Smart Contract State</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Campaign Contract</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">campaign_id</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">total_funds</span><span class="op">:</span> <span class="bu">Number</span><span class="op">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">milestones</span><span class="op">:</span> [{</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">amount</span><span class="op">:</span> <span class="bu">Number</span><span class="op">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">released</span><span class="op">:</span> <span class="bu">Boolean</span><span class="op">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">verification_hash</span><span class="op">:</span> <span class="bu">String</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  }]<span class="op">,</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">donors</span><span class="op">:</span> [{</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">address</span><span class="op">:</span> <span class="bu">String</span><span class="op">,</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">amount</span><span class="op">:</span> <span class="bu">Number</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  }]</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="mongodb-schema">3.3 MongoDB Schema</h3>
+<p><img src="charts/db-schema.svg" /></p>
+<h2 id="api-architecture">4. API Architecture</h2>
+<h3 id="restful-endpoints">4.1 RESTful Endpoints</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Campaign Management</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>campaigns          <span class="co">// Create campaign</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>GET    <span class="op">/</span>api<span class="op">/</span>campaigns          <span class="co">// List campaigns</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>GET    <span class="op">/</span>api<span class="op">/</span>campaigns<span class="op">/:</span>id      <span class="co">// Get campaign details</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>PUT    <span class="op">/</span>api<span class="op">/</span>campaigns<span class="op">/:</span>id      <span class="co">// Update campaign</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>campaigns<span class="op">/:</span>id<span class="op">/</span>milestone  <span class="co">// Add milestone</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">// User Management</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>users             <span class="co">// Create user</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>GET    <span class="op">/</span>api<span class="op">/</span>users<span class="op">/:</span>id         <span class="co">// Get user profile</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>auth<span class="op">/</span>login        <span class="co">// User authentication</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>auth<span class="op">/</span>wallet       <span class="co">// Connect wallet</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">// Transactions</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>transactions      <span class="co">// Create transaction</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>GET    <span class="op">/</span>api<span class="op">/</span>transactions      <span class="co">// List transactions</span></span></code></pre></div>
+<h3 id="blockchain-interactions">4.2 Blockchain Interactions</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Stellar/Soroban Integration</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>stellar<span class="op">/</span>create<span class="op">-</span>account   <span class="co">// Create Stellar account</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>stellar<span class="op">/</span>send<span class="op">-</span>funds       <span class="co">// Process donation</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>soroban<span class="op">/</span>deploy           <span class="co">// Deploy campaign contract</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>POST   <span class="op">/</span>api<span class="op">/</span>soroban<span class="op">/</span>release<span class="op">-</span>funds    <span class="co">// Release milestone funds</span></span></code></pre></div>
+<h2 id="security-architecture">5. Security Architecture</h2>
+<h3 id="authentication-authorization">5.1 Authentication &amp;
+Authorization</h3>
+<ul>
+<li>JWT-based authentication</li>
+<li>Role-based access control</li>
+<li>Multi-factor authentication for critical operations</li>
+<li>Wallet signature verification</li>
+</ul>
+<h3 id="data-security">5.2 Data Security</h3>
+<ul>
+<li>End-to-end encryption for sensitive data</li>
+<li>HTTPS/TLS for all communications</li>
+<li>Regular security audits</li>
+<li>Smart contract auditing</li>
+</ul>
+<h2 id="deployment-architecture">6. Deployment Architecture</h2>
+<ul>
+<li><strong>Infrastructure</strong>
+<ul>
+<li>AWS cloud hosting</li>
+<li>Docker containerization</li>
+<li>Kubernetes orchestration</li>
+<li>MongoDB Atlas for database</li>
+</ul></li>
+<li><strong>Monitoring &amp; Logging</strong>
+<ul>
+<li>ELK Stack for logging</li>
+<li>Prometheus for metrics</li>
+<li>Grafana for visualization</li>
+<li>Stellar network monitoring</li>
+</ul></li>
+</ul>
+<h2 id="scalability-considerations">7. Scalability Considerations</h2>
+<ul>
+<li>Horizontal scaling of Node.js services</li>
+<li>MongoDB sharding for data distribution</li>
+<li>Caching layer with Redis</li>
+<li>Load balancing with Nginx</li>
+<li>CDN for static assets</li>
+</ul>
+<h2 id="future-enhancements">8. Future Enhancements</h2>
+<ul>
+<li>Layer 2 scaling solutions</li>
+<li>Additional smart contract templates</li>
+<li>Enhanced analytics engine</li>
+<li>Mobile native applications</li>
+<li>AI-powered fraud detection</li>
+</ul>
+<p>This architecture has been designed with the following principals in
+mind:</p>
+<ol type="1">
+<li>High availability and scalability</li>
+<li>Secure fund management</li>
+<li>Transparent transaction tracking</li>
+<li>Efficient milestone verification</li>
+<li>Robust data management</li>
+</ol>
+            </div>
+        </div>
+    </div>
+</div>

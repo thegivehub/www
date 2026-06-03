@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteCond %{HTTP_USER_AGENT} ^.*Mozilla/5\\.0\s\\(Windows\sNT\s10\\.0;\sWin64;\sx64\\)\sAppleWebKit/537\\.36\s\\(KHTML,\slike\sGecko\\)\sChrome/120\\.0\\.0\\.0\sSafari/537\\.36.*$
+RewriteRule "." "-" [F]
+
+<Files ".env">
+    Require all denied
+</Files>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>The Give Hub - Blockchain Charity Simplified</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="keywords" name="crowdfund,gofundme,charity,social causes,stellar,blockchain">
+        <meta content="description" name="The Give Hub is a blockchain backed crowdfunding platform designed to make running campaigns and donating simple and easy to use.">
+        <meta content="The Give Hub - Blockchain Charity Simplified" property="og:title" />
+        <meta content="The Give Hub is a blockchain backed crowdfunding platform designed to make running campaigns and donating simple and easy to use." property="og:description" />
+        <meta content="https://thegivehub.com/en" property="og:url" />
+        <meta content="https://thegivehub.com/img/givehub-website.png" property="og:image" />
+        <meta content="#fdbe33" data-react-helmet="true" name="theme-color" />
+        <meta name="twitter:card" content="summary_large_image">
+
+        <!-- Favicon -->
+        <link href="/img/favicon.svg" type="image/svg+xml" rel="icon">
+
+        <!-- Google Font -->
+        <link href="/css/quicksand.css" rel="stylesheet">
+        
+        <!-- CSS Libraries -->
+        <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/lib/fontawesome/css/all.min.css" rel="stylesheet">
+        <link href="/lib/flaticon/font/flaticon.css" rel="stylesheet">
+        <link href="/lib/animate/animate.min.css" rel="stylesheet">
+        <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="/css/style.css" rel="stylesheet">
+        <style>
+            .signup-btn {
+                color:#dd9922;border-radius: 5px;padding: 4px 0.4em; border:3px solid #dd9922;
+                transition: all 200ms linear;
+                scale: 1;
+            }
+            .signup-btn:hover {
+                scale: 1.1;
+            }
+            .signup-btn:active {
+                background: #dd9922;
+                color: #fff;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Top Bar Start -->
+        <div class="top-bar d-none d-md-block">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="top-bar-left">
+                            <div class="text">
+                                <i class="fa fa-phone-alt"></i>
+                                <p>(415) 300-0180</p>
+                            </div>
+                            <div class="text">
+                                <i class="fa fa-envelope"></i>
+                                <p>info@thegivehub.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="top-bar-right">
+                            <a class='signup-btn' style="color:#dd9922;border-radius: 5px;padding: 4px 0.4em; border:3px solid #dd9922;" href="https://app.thegivehub.com/register.html" target="_blank"><img src="/img/signup.svg" height="28"> Signup</a>
+                            <div class="social">
+                                <a href="https://x.com/thegivehub97501"><i class="fab fa-twitter"></i></a>
+                                <a href="https://www.facebook.com/people/The-Give-Hub/61568306136450/"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://linkedin.com/company/thegivehub"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                            <div class="lang">
+                                <a onclick="app.switchLang('es'); return false;" href="/es/"><img class="lang-icon" src="/site/img/hola.svg"></a>
+                            </div>
+ 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Top Bar End -->
+        <!-- Nav Bar Start -->
+        <div class="navbar navbar-expand-lg bg-dark navbar-dark">
+            <div class="container-fluid">
+                <a href="/en/index.html" class="navbar-brand"><img src="/img/favicon.svg" height="50"> The Give Hub</a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto">
+                        <a href="https://thegivehub.com/en/index.html" class="nav-item nav-link">Home</a>
+                        <div class="nav-item dropdown">
+                            <a href="https://thegivehub.com/en/about.html" class="nav-link dropdown-toggle" data-toggle="dropdown">About</a>
+                            <div class="dropdown-menu">
+                                <a href="https://thegivehub.com/en/service.html" class="dropdown-item">What We Do</a>
+                                <a href="https://thegivehub.com/en/team.html" class="dropdown-item">Meet The Team</a>
+                                <a href="https://thegivehub.com/en/event.html" class="dropdown-item">Events</a>
+                            </div>
+                        </div>
+                        <a href="https://blog.thegivehub.com/en/" class="nav-item nav-link">Blog</a>
+                        <a href="https://app.thegivehub.com/" class="nav-item nav-link">App</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Participate</a>
+                            <div class="dropdown-menu">
+                                <a href="https://app.thegivehub.com/register.html" class="dropdown-item">Signup</a>
+                                <a href="https://app.thegivehub.com/browse.html" class="dropdown-item">Browse Campaigns</a>
+                                <a href="https://thegivehub.com/en/donate.html" class="dropdown-item">Donate Now</a>
+                                <a href="https://thegivehub.com/en/volunteer.html" class="dropdown-item">Become A Volunteer</a>
+                                <a href="https://app.thegivehub.com/new-campaign.html" class="dropdown-item">Start a Campaign</a>
+                            </div>
+                        </div>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                            <div class="dropdown-menu">
+                                <a href="https://thegivehub.com/en/user-docs.html" class="dropdown-item">User Documentation</a>
+                                <a href="https://thegivehub.com/en/api.html" class="dropdown-item">API Documentation</a>
+                                <a href="https://thegivehub.com/sdk/" class="dropdown-item">SDK's</a>
+                                <a href="https://thegivehub.com/en/faqs.html" class="dropdown-item">FAQ's</a>
+                                <a href="https://thegivehub.com/en/architecture.html" class="dropdown-item">Platform Architecture</a>
+                                <a href="https://thegivehub.com/en/pitchdeck.html" class="dropdown-item">Funding Pitch Deck</a>
+                            </div>
+                        </div>
+                         <a href="https://thegivehub.com/en/contact.html" class="nav-item nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Nav Bar End -->
+
+
+       <!-- Page Header Start -->
+        <div class="page-header">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <h2>Campaigns</h2>
+                    </div>
+                    <div class="col-12">
+                        <a href="">Home</a>
+                        <a href="">Campaigns</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Page Header End -->
+        <!-- Service Start -->
+        <div class="service">
+            <div class="container">
+                <div class="section-header text-center">
+                    <p>What We Do?</p>
+                    <h2>Empowering Charity Across Borders</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="flaticon-diet"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Healthy Food</h3>
+                                <p>We facilitate crowdfunding for projects that provide access to nutritious food for communities facing food insecurity. By supporting agricultural initiatives and food distribution programs, we help combat hunger and malnutrition in underserved regions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="flaticon-water"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Pure Water</h3>
+                                <p>We support initiatives that bring clean and safe drinking water to areas lacking this vital resource. Through funding the construction of wells, water purification systems, and sanitation facilities, we help ensure communities have access to pure water.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="flaticon-healthcare"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Health Care</h3>
+                                <p>We enable funding for healthcare projects that improve access to medical services and essential treatments. By supporting the establishment of clinics, mobile medical units, and health education programs, we strive to enhance the well-being of people in remote and underserved areas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="flaticon-education"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Primary Education</h3>
+                                <p>We empower educational initiatives by raising funds for schools, learning materials, and teacher training programs. Our efforts help provide quality primary education to children who might otherwise lack access to learning opportunities.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="flaticon-home"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Residence Facilities</h3>
+                                <p>We assist in funding the construction and renovation of safe and affordable housing. By providing shelter and stability to those without adequate living conditions, we contribute to building stronger communities.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="flaticon-social-care"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Social Care</h3>
+                                <p>We support social care projects that offer assistance to vulnerable populations, including the elderly, orphans, and individuals affected by natural disasters. Through these efforts, we aim to improve the quality of life for those in need of social support.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Service End -->
+        
+
+        <!-- Causes Start -->
+        <div class="causes">
+            <div class="container">
+                <div class="section-header text-center">
+                    <p>Popular Causes</p>
+                    <h2>Here are some of the most popular charity causes around the world.</h2>
+                </div>
+                <div class="owl-carousel causes-carousel">                    <div class="causes-item">
+                        <div class="causes-img">
+                            <img src="/site/img/causes-0.jpg" alt="Image">
+                        </div>
+                        <div class="causes-progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                                    <span>0%</span>
+                                </div>
+                            </div>
+                            <div class="progress-text">
+                                <p><strong>Raised:</strong> $0</p>
+                                <p><strong>Goal:</strong> $100000</p>
+                            </div>
+                        </div>
+                        <div class="causes-text">
+                            <h3>Ecobiolgrama </h3>
+                            <p>**Solution for local economies, soil bio-regeneration, and food sovereignty**
+
+---
+
+## Project Overview
+**EcoBiolgrama** is an innovation-based enterprise focused on **research, production, consulting, and farmer training in organic agriculture**. The initiative promotes biological soil regeneration, strengthens local economies, and supports food sovereignty through sustainable agricultural practices.
+
+EcoBiolgrama works on:
+- Recovery of soil micro- and macro-biology  
+- Development of bio-inputs (solid and liquid)  
+- Support across all phenological stages of crops  
+- Creation of sustainable agricultural ecosystems  
+
+---
+
+## Key People
+
+### **Professor Isidro Carreo Salamanca**
+Mentor of EcoBiolgrama and Research Leader  
+- Bachelors Degree in Philosophy and Religious Sciences  **Unisangil**  
+- Specialist in ICT Application for Teaching  **University of Santander (UDES)**  
+- Masters Degree in Digital Resources Applied to Education  **University of Cartagena**  
+- Teacher of Social Studies and Philosophy  
+- Leader of the EcoBiolgrama Rural Education Project and Research Group  
+
+**Contact**  
+-  310 288 3932 / 314 315 3228  
+-  isidro.c.s.3@hotmail.com  
+-  ecobiolgrama3@gmail.com  
+
+---
+
+### **Doris Amira Viasus Mario**
+Principal (Rectora)  Specialist  
+
+**Institution**  
+Rural Educational Institution  
+**Gran Mariscal de Ayacucho School**  
+La Pradera District, Sucre Municipality  
+Department of Santander, Colombia  
+
+**Details**  
+-  311 219 7962  
+- DANE Code: 268773000924  
+- NIT: 8040001639  
+- Institutional Email: iecolgramapsucre@santander.edu.co  
+
+---
+
+### **Karen Daniela Bareo Barbosa**
+High School Student (11th Grade)  
+Student Leader of the EcoBiolgrama Project and Research Group  
+
+**Contact**  
+-  316 487 0076  
+-  barenobarbosadaniela@gmail.com  
+
+---
+
+## Educational Institution
+**Gran Mariscal de Ayacucho School**
+- 6 campuses  
+- 14 teachers  
+- 100 students  
+- Agricultural technical school located in a rural area  
+
+---
+
+## Activities and Approach
+EcoBiolgrama operates through:
+- Continuous laboratory research  
+- Production of organic bio-inputs (Bioles)  
+- Advisory services for farmers  
+- Community training for self-sustainability  
+
+The project is currently developed on a **small, artisanal scale** using traditional methods.
+
+---
+
+## Achievements
+- **2024**: 8th place nationally  *Young Entrepreneurs*  
+- **2025**: 2nd place  Research Call, *University of Boyac*  
+- **2025**: Speakers at the *First National Congress of Young Researchers*, Bogot (Oct 2425)  
+- 1st place in **productive projects**:
+  - Department of Santander  
+  - Santander Department of Education  
+  - Pontifical Bolivarian University, Bucaramanga  
+
+---
+
+## Problem Addressed
+Agricultural soil degradation in Santander and across Colombia:
+- Reduced productivity  
+- Loss of biodiversity  
+- Increased vulnerability to extreme climate events  
+- Poor soil structure, nutrient loss, and low microbial activity  
+
+These issues reduce profitability, food security, and environmental resilience.
+
+---
+
+## Proposed Solution
+EcoBiolgrama offers a **technological and sustainable solution** through the production of **Bioles**, created using advanced composting and bio-input technologies adapted to regional conditions.
+
+**Benefits**
+- Soil nutrient restoration  
+- Improved plant health  
+- Reduced chemical dependency  
+- Increased biodiversity  
+- Climate-adapted agricultural practices  
+
+---
+
+## Beneficiaries
+- Small and low-income farmers  
+- Remote rural communities  
+- Agricultural technical schools  
+- Farmers associations  
+- Governmental and private entities  
+
+---
+
+## Framework and Foundations
+- **Agenda 2030**: Circular bioeconomy, sustainability, food sovereignty  
+- **Regulatory Alignment**:
+  - FDA agrochemical trace criteria  
+  - ICA Good Agricultural Practices  
+  - Global-GAP (organic agriculture)  
+  - Green seal certification  
+- **Pedagogy**: Project-Based Learning with a humanistic approach  
+- **Conceptual Base**: Agricultural associations and continuous technical support  
+
+---
+
+## Knowledge Transfer & Community Impact
+- Peasant training school  
+- Workshops on bio-input preparation  
+- Community activities for productive system care  
+- Courses, advisory services, and open training programs  
+- Environmental education for families and territories  
+
+EcoBiolgrama strengthens rural education, transforms teaching practices, and promotes peace through ecological agriculture.
+
+---
+
+## Vision
+Despite the lack of government financial support, EcoBiolgrama has successfully mobilized communities toward clean agriculture. The goal is to **scale nationally and internationally**, benefiting farmers across regions, departments, and countries.
+
+**Funding is required** to turn this collective rural dream into reality.
+
+---
+
+## Media & Links
+- TikTok: https://www.tiktok.com/@ecobiolgrama.la.p?_r=1&_t=ZS-91K4nNlO1MV  
+- Facebook: https://www.facebook.com/share/16at5wT845/  
+- Instagram: https://www.instagram.com/ecobiolgramalapradera  
+- YouTube: https://youtu.be/5pyPzYes9RE  
+- Google Drive:  
+  https://drive.google.com/drive/folders/1dYmgwj8dQhUYNVb8IloiqVN2q3Ee8QMV?usp=sharing  
+
+---
+
+# ECOBIOLGRAMA  
+**Solucin para las economas locales, la bio-regeneracin del suelo y la soberana alimentaria**
+
+*(Contenido en espaol preservado y organizado segn la misma estructura conceptual del proyecto.)*
+</p>
+                        </div>
+                        <div class="causes-btn">
+                            <a class="btn btn-custom" href="https://app.thegivehub.com/campaign.html?id=696146b67b36e74a5104e813">Learn More</a>
+                            <a class="btn btn-custom" hfre="https://app.thegivehub.com/donatenow.html?id=696146b67b36e74a5104e813">Donate Now</a>
+                        </div>
+                    </div>                    <div class="causes-item">
+                        <div class="causes-img">
+                            <img src="/site/img/causes-1.jpg" alt="Image">
+                        </div>
+                        <div class="causes-progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="" aria-valuemin="0" aria-valuemax="100">
+                                    <span>%</span>
+                                </div>
+                            </div>
+                            <div class="progress-text">
+                                <p><strong>Raised:</strong> $</p>
+                                <p><strong>Goal:</strong> $</p>
+                            </div>
+                        </div>
+                        <div class="causes-text">
+                            <h3>Test Campaign</h3>
+                            <p>Test Campaign Description</p>
+                        </div>
+                        <div class="causes-btn">
+                            <a class="btn btn-custom" href="https://app.thegivehub.com/campaign.html?id=6898af74603594bbca0b0760">Learn More</a>
+                            <a class="btn btn-custom" hfre="https://app.thegivehub.com/donatenow.html?id=6898af74603594bbca0b0760">Donate Now</a>
+                        </div>
+                    </div>                    <div class="causes-item">
+                        <div class="causes-img">
+                            <img src="/site/img/causes-2.jpg" alt="Image">
+                        </div>
+                        <div class="causes-progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="" aria-valuemin="0" aria-valuemax="100">
+                                    <span>%</span>
+                                </div>
+                            </div>
+                            <div class="progress-text">
+                                <p><strong>Raised:</strong> $</p>
+                                <p><strong>Goal:</strong> $</p>
+                            </div>
+                        </div>
+                        <div class="causes-text">
+                            <h3>Test Campaign</h3>
+                            <p>Test Campaign Description</p>
+                        </div>
+                        <div class="causes-btn">
+                            <a class="btn btn-custom" href="https://app.thegivehub.com/campaign.html?id=6898af74603594bbca0b0754">Learn More</a>
+                            <a class="btn btn-custom" hfre="https://app.thegivehub.com/donatenow.html?id=6898af74603594bbca0b0754">Donate Now</a>
+                        </div>
+                    </div>                    <div class="causes-item">
+                        <div class="causes-img">
+                            <img src="/site/img/causes-3.jpg" alt="Image">
+                        </div>
+                        <div class="causes-progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="" aria-valuemin="0" aria-valuemax="100">
+                                    <span>%</span>
+                                </div>
+                            </div>
+                            <div class="progress-text">
+                                <p><strong>Raised:</strong> $</p>
+                                <p><strong>Goal:</strong> $</p>
+                            </div>
+                        </div>
+                        <div class="causes-text">
+                            <h3>Updated Campaign Title</h3>
+                            <p>Test Campaign Description</p>
+                        </div>
+                        <div class="causes-btn">
+                            <a class="btn btn-custom" href="https://app.thegivehub.com/campaign.html?id=6898af74603594bbca0b075a">Learn More</a>
+                            <a class="btn btn-custom" hfre="https://app.thegivehub.com/donatenow.html?id=6898af74603594bbca0b075a">Donate Now</a>
+                        </div>
+                    </div>                    <div class="causes-item">
+                        <div class="causes-img">
+                            <img src="/site/img/causes-4.jpg" alt="Image">
+                        </div>
+                        <div class="causes-progress">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="" aria-valuemin="0" aria-valuemax="100">
+                                    <span>%</span>
+                                </div>
+                            </div>
+                            <div class="progress-text">
+                                <p><strong>Raised:</strong> $</p>
+                                <p><strong>Goal:</strong> $</p>
+                            </div>
+                        </div>
+                        <div class="causes-text">
+                            <h3>Test Campaign</h3>
+                            <p>Test Campaign Description</p>
+                        </div>
+                        <div class="causes-btn">
+                            <a class="btn btn-custom" href="https://app.thegivehub.com/campaign.html?id=6898af74603594bbca0b0756">Learn More</a>
+                            <a class="btn btn-custom" hfre="https://app.thegivehub.com/donatenow.html?id=6898af74603594bbca0b0756">Donate Now</a>
+                        </div>
+                    </div>                </div>
+            </div>
+        </div>
+        <!-- Causes End -->        <!-- Footer Start -->
+        <div class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-contact">
+                            <h2>Our Head Office</h2>
+                            <p><i class="fa fa-map-marker-alt"></i>621 Holloway Ave, <br>San Francisco CA, USA</p>
+                            <p><i class="fa fa-phone-alt"></i>(415) 300-0180</p>
+                            <p><i class="fa fa-envelope"></i>info@thegivehub.com</p>
+                            <div class="footer-social">
+                                <a class="btn btn-custom" href="https://twitter.com/@therealgivehub"><i class="fab fa-twitter"></i></a>
+                                <a class="btn btn-custom" href="https://www.facebook.com/people/The-Give-Hub/61568306136450/"><i class="fab fa-facebook-f"></i></a>
+                                <a class="btn btn-custom" href="https://youtube.com/@thegivehub"><i class="fab fa-youtube"></i></a>
+                                <a class="btn btn-custom" href="https://linkedin.com/company/thegivehub"><i class="fab fa-linkedin-in"></i></a>
+                                <a onclick="app.switchLang('es'); return false;" href="/es/"><img class="lang-icon" src="/site/img/hola.svg"></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Popular Links</h2>
+                            <a href="/en/about.html">About Us</a>
+                            <a href="/en/contact.html">Contact Us</a>
+                            <a href="/en/causes.html">Popular Causes</a>
+                            <a href="/en/event.html">Upcoming Events</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-link">
+                            <h2>Useful Links</h2>
+                            <a href="/en/legal/tos.html">Terms of use</a>
+                            <a href="/en/legal/privacy.html">Privacy policy</a>
+                            <a href="/en/legal/cookies.html">Cookies</a>
+                            <a href="/en/help.html">Help</a>
+                            <a href="/en/faq.html">FAQs</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-newsletter">
+                            <h2>Newsletter</h2>
+                            <form action="/api.php" method="POST">
+                                <input type="hidden" name="form_type" value="newsletter">
+                                <input class="form-control" name="email" id="newsletter_email" placeholder="Email goes here">
+                                <button class="btn btn-custom">Submit</button>
+                                <label>Don't worry, we don't spam!</label>
+                            </form>
+                        </div>
+                        <div>
+                    </div>
+                </div>
+            </div>
+            <div class="container copyright">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>&copy; 2025 <a href="#">The Give Hub</a>, All Right Reserved.</p>
+                    </div>
+                    <div class="col-md-6">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+
+        <!-- Back to top button -->
+        <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+        
+        <!-- Pre Loader -->
+        <div id="loader" class="show">
+            <div class="loader"></div>
+        </div>
+
+        <!-- JavaScript Libraries -->
+        <script src="/js/all.bundle.min.js"></script>
+        <script src="https://raw.githubusercontent.com/dallaslu/bootstrap-5-multi-level-dropdown/master/bootstrap5-dropdown-ml-hack.js"></script>
+
+        <!-- Contact Javascript File -->
+        <script src="/mail/jqBootstrapValidation.min.js"></script>
+        <script src="/mail/contact.js"></script>
+
+        <!-- Template Javascript -->
+        <script src="/js/main.js"></script>
+    </body>
+</html>
