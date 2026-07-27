@@ -162,26 +162,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $data) {
             $response['message'] = "We have sent a email message to {$email}.\n\nThe message is from The Give Hub Support.\n\nFollow the instructions there to complete your donation.";
 
         } elseif ($formType === 'newsletter') {
-            // Process Contact form
-            $email = sanitizeInput($data['email'] ?? '');
-            
-            try {
-                // Insert into the database
-                $sql = "INSERT INTO newsletter_subscribers (email) VALUES (:email)";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([
-                    ':email' => $email
-                ]);
-            
-                $msg = file_get_contents("https://thegivehub.com/email/?subject=Welcome%20to%20The%20Give%20Hub.&to={$email}&url=https%3A%2F%2Fthegivehub.com%2Femail%2Fnewsletter-welcome.html");
-                
-                $response['success'] = true;
-                $response['message'] = 'Successfully subscribed to The Give Hub newsletter.';
-            } catch(Exception $error) {
-                error_log("Newsletter subscribe | {$email} | {$error}");
-                $response['success'] = false;
-                $response['message'] = "Email already subscribed";
-            }
+            // Newsletter signups are temporarily paused: this project is on hold
+            // and the form (present on every page, with no bot protection) was
+            // being hammered by automated signups, each of which fired a live
+            // outbound email via email/index.php -> exim. Disabled at the single
+            // shared endpoint rather than ripping the form out of ~130 pages.
+            // No DB write, no outbound email. Re-enable (and add reCAPTCHA/
+            // honeypot protection) if/when the project is active again.
+            $response['success'] = false;
+            $response['message'] = 'Newsletter signups are temporarily paused. Please check back later.';
         } elseif ($formType === 'contact') {
             // Process Contact form
             $name = sanitizeInput($data['name'] ?? '');
