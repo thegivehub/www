@@ -79,6 +79,16 @@ function blockRequest($why, $data=[]) {
 
 $data = getFormData();
 
+// HONEYPOT -- thegivehub.com is a dev site that is not live; nobody should be submitting
+// forms here.  Answer like the real endpoint so scanners keep talking, but do nothing:
+// no DB insert, no outbound email.  /root/honeypot-check reads the access log and bans
+// the client IP (any POST to this site is an offender).
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    header('Content-Type: application/json');
+    echo json_encode(['success' => true, 'message' => 'Thank you! We have received your submission.']);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $data) {
 
     if (!isset($_SERVER['HTTP_REFERER']) || !preg_match("/thegivehub.com/", $_SERVER['HTTP_REFERER']) || (isset($data['email']) && preg_match("/abuse|godaddy|postmaster|root|support/i", $data['email'])) || (isset($data['name']) && preg_match("/RobertWhito/i", $data['name']))) {

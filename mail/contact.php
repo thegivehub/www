@@ -1,4 +1,6 @@
 <?php
+// HONEYPOT -- dev site, not live: swallow the POST, send nothing.  /root/honeypot-check bans the IP.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { http_response_code(200); exit; }
 if(empty($_POST['name']) || empty($_POST['subject']) || empty($_POST['message']) || !filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
   http_response_code(500);
   exit();
